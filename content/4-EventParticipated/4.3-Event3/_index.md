@@ -103,6 +103,6 @@ In a mid-sized engineering org (~50 developers, 20 microservices), manual enviro
 - **Career perspective:** The progression from *Automation* to *AIOps* and *Agentic Ops* highlighted how essential strong CloudOps fundamentals are before layering AI onto operations.
 
 #### Some event photos
-![alt text](image.png)
-![alt text](image-1.png)
+![Event 3 Photo 1](/images/4-EventParticipated/4.3-Event3/image.png)
+![Event 3 Photo 2](/images/4-EventParticipated/4.3-Event3/image-1.png)
 > Overall, **Workshop Cloud Mastery (FCAJ x FPTU)** equipped me with actionable engineering principles across **Shift Left Security**, **CloudOps Automation**, **Enterprise Multi-Account Networking**, and **High Availability**, directly strengthening how I design and defend my internship project.

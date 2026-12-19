@@ -103,5 +103,5 @@ Workshop **Cloud Mastery (FCAJ x FPTU)** là một trong những buổi chia s�
 - **Gợi mở hướng phát triển nghề nghiệp:** Phần thảo luận về chuyển dịch từ *Automation* sang *AIOps* và *Agentic Ops* giúp mình thấy rõ giá trị của việc nắm vững nền tảng CloudOps trước khi tích hợp AI vào vận hành.
 
 #### Một số hình ảnh khi tham gia sự kiện
-![alt text](image.png)
+![Hình ảnh tham gia Event 3](/images/4-EventParticipated/4.3-Event3/image.png)
 > Tổng thể, **Workshop Cloud Mastery (FCAJ x FPTU)** đã trang bị cho mình bộ nguyên tắc hành động thực tế về **Shift Left Security**, **CloudOps tự động hóa**, **Mạng doanh nghiệp đa tài khoản** và **Kiến trúc High Availability**, giúp mình tự tin hơn rất nhiều khi hoàn thiện và bảo vệ đề tài thực tập.

@@ -96,6 +96,6 @@ Sự kiện **AWS re:Invent Watch and Build Party** mang đến một buổi sá
 - **Không khí gắn kết:** Khoảnh khắc cả hội trường cùng hào hứng theo dõi trò chơi **Đua vịt (Duck Race)** cuối giờ sau khi chốt commit nộp bài đã tạo nên một kỷ niệm rất đáng nhớ cùng cộng đồng AWS Study Group.
 
 #### Một số hình ảnh khi tham gia sự kiện
-![alt text](image-1.png)
+![Hình ảnh tham gia Event 2](/images/4-EventParticipated/4.2-Event2/image-1.png)
 
 > Tổng thể, **AWS re:Invent Watch and Build Party** không chỉ giúp mình tiếp cận sớm với **AI SDLC** và **Kiro**, mà còn rèn luyện tư duy tối ưu tài nguyên và tốc độ đóng gói sản phẩm Cloud/AI hoàn chỉnh.

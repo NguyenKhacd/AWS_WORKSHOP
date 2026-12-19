@@ -103,6 +103,6 @@ The **AWS re:Invent Watch and Build Party** delivered an energizing Saturday mor
 - **Community spirit:** Watching the **Duck Race** lucky draw together after pushing our final commits created a fun, memorable closing moment with the AWS Study Group community.
 
 #### Some event photos
-![alt text](image.png)
+![Event 2 Photo](/images/4-EventParticipated/4.2-Event2/image.png)
 
 > Overall, the **AWS re:Invent Watch and Build Party** gave me early hands-on exposure to **AI SDLC** and **Kiro**, while reinforcing disciplined resource optimization and rapid Cloud/AI product delivery.
