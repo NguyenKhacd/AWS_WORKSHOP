@@ -1,57 +1,31 @@
 ---
-title: "Week 12 Worklog"
-date: 2024-01-01
-weight: 2
+title: "Worklog Week 12"
+date: 2026-12-14
+weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Objectives of Week 12:
+* Finalize all sections of the internship report on the Hugo site: Student Information, Self-Evaluation, and Feedback & Suggestions.
+* Prepare the Final Presentation Pitch Deck and rehearse the live system demonstration workflow.
+* Deliver the Final Project Defense before the Mentor Evaluation Panel; officially complete the 12-week internship journey at First Cloud AI Journey (FCAJ).
 
-### Week 12 Objectives:
+### Tasks to be executed this week:
+| Day | Task | Start Date | Completion Date | Reference Materials |
+| --- | --- | --- | --- | --- |
+| Mon | - Audit and update the Student Profile page (`content/_index.vi.md` and `content/_index.md`) with confirmed personal information and project title.<br>- Author the Self-Evaluation section (`content/6-Self-evaluation/`): evaluate technical milestones achieved, personal growth, and collaborative contributions. | 14/12/2026 | 14/12/2026 | FCAJ Internship Handbook |
+| Tue | - Author the Feedback & Suggestions section (`content/7-Feedback/`): provide constructive feedback and recommendations to enrich future cohort programs.<br>- Audit all hyperlinks, media assets, and navigational breadcrumbs across the Hugo static site to ensure zero dead links. | 15/12/2026 | 15/12/2026 | Internship Guidelines |
+| Wed | - Build the Final Presentation Pitch Deck:<br>&emsp;+ Problem statement and business value of the Customer Feedback Analysis Pipeline.<br>&emsp;+ System architecture encompassing Serverless and Generative AI.<br>&emsp;+ Key technical achievements, live workflow demo, and cost-efficiency metrics.<br>&emsp;+ Lessons learned and prospective engineering extensions. | 16/12/2026 | 16/12/2026 | AWS Presentation Guidelines |
+| Thu | - Conduct practice rehearsals, timing delivery strictly within the 15-20 minute presentation window.<br>- Prepare the live demonstration script and formulate defense strategies for potential technical inquiries from the panel.<br>- Finalize project code packaging and document the deployment guide in the repository `README.md`. | 17/12/2026 | 17/12/2026 | FCAJ Mentorship Program |
+| Fri | - **Deliver the Final Project Defense (Final Presentation Day):**<br>&emsp;+ Pitch the solution architecture and present a live system demo to the Mentorship Panel.<br>&emsp;+ Defend architectural design decisions regarding resilience, security, and cost efficiency.<br>&emsp;+ Receive final feedback and officially conclude the 12-week FCAJ internship program. | 18/12/2026 | 18/12/2026 | FCAJ Organizing Committee |
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Week 12 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Results achieved in Week 12:
+* **100% Finalized Internship Portfolio:**
+  * Delivered an exemplary, comprehensive internship report across all required sections (Worklog, Proposal, Blogs, Workshop, Self-evaluation, and Feedback).
+* **Outstanding Project Defense Performance:**
+  * Confidently pitched the technical architecture and executed a seamless live demonstration of the multi-channel feedback analysis pipeline.
+  * Successfully defended technical choices before mentors and earned commendation for architectural depth and practical applicability.
+* **Comprehensive Personal & Professional Growth:**
+  * Mastered modern AWS cloud architecture from fundamental services to advanced Serverless and Generative AI patterns.
+  * Cultivated strong technical communication and problem-solving skills suited for enterprise engineering environments.

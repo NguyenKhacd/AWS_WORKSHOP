@@ -1,22 +1,41 @@
 ---
 title: "Blogs Posted"
-date: 2024-01-01
+date: 2026-10-01
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
+During the **First Cloud AI Journey (FCAJ)** internship, in addition to acquiring core cloud foundations and implementing hands-on project solutions, interns are encouraged to research in-depth and share specialized technical insights with the developer community on [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj).
 
-This section will list and introduce the blogs you have posted to [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj). For example:
+Below is the compilation of **3 technical blogs** independently researched, authored, and published by the student:
 
-###  [Blog 1 - SESSION POLICIES IN AMAZON EKS POD IDENTITY](3.1-Blog1/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+---
 
-###  [Blog 2 - ...](3.2-Blog2/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### 1. [Blog 1 - API Gateway + VPC Link + Internal ALB: Moving Backends into Private Subnets Instead of Exposing Public IPs](3.1-blog1/)
+* **Category:** Cloud Networking & Microservices Security on AWS (Private Integration).
+* **Summary:** Analyzes bypass and attack-surface risks when exposing public ALBs behind API Gateway, and demonstrates how **API Gateway VPC Link** (HTTP API v2) connects directly to an **Internal ALB** and private EC2/ECS backends inside isolated Private Subnets with strict Security Group chaining.
+* **Published on:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj)
 
-###  [Blog 3 - ...](3.3-Blog3/)
-This blog introduces the newly added session policies feature in Amazon EKS Pod Identity, which allows you to narrow IAM permissions flexibly and precisely for each pod without needing to create multiple separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+---
+
+### 2. [Blog 2 - FinOps Strategies for Serverless & NoSQL Architectures on AWS: Cost Optimization from Design to Execution](3.2-blog2/)
+* **Category:** Cost Optimization & Cloud FinOps on AWS.
+* **Summary:** Analyzes hidden cost traps in serverless workloads and outlines three pragmatic FinOps strategies: using the AWS Lambda Power Tuning state machine to find the optimal Pareto frontier balancing memory and cost; leveraging DynamoDB Time-to-Live (TTL) and On-Demand capacity to purge expired records with zero WCU cost; and enforcing Amazon S3 Lifecycle tiering to Glacier. Achieved up to 38.5% total monthly infrastructure savings.
+* **Published on:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350424465722512/)
+
+---
+
+### 3. [Blog 3 - Building a Highly Resilient Asynchronous Feedback Processing Pipeline with Amazon SQS, EventBridge, and AWS Lambda](3.3-blog3/)
+* **Category:** Solving real-world architectural challenges with AWS services (Decoupled & Event-Driven Systems).
+* **Summary:** Tackles backend concurrency exhaustion and data loss when multi-channel customer feedback traffic surges unexpectedly. Demonstrates architectural decoupling using Amazon SQS as an elastic shock absorber, configuring Dead Letter Queues (DLQ) with redrive policies for zero data loss, and utilizing Amazon EventBridge for dynamic event routing to priority alerting channels.
+* **Published on:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350425189055773/)
+
+---
+
+### Summary of Published Proofs:
+| No. | Blog Title | Category | Publish Date | Documentation Link |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | API Gateway + VPC Link + Internal ALB | Private Networking & Security | 25/11/2026 | [Read Full Blog](3.1-blog1/) |
+| 2 | FinOps Strategies for Serverless & NoSQL | Cost Optimization | 05/11/2026 | [Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350424465722512/) \| [Read Blog](3.2-blog2/) |
+| 3 | Asynchronous Decoupling with SQS & EventBridge | Real-world Architecture | 25/11/2026 | [Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350425189055773/) \| [Read Blog](3.3-blog3/) |

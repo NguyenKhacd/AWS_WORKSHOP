@@ -1,59 +1,34 @@
 ---
 title: "Worklog Tuần 1"
-date: 2024-01-01
+date: 2026-10-01
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
-
 
 ### Mục tiêu tuần 1:
-
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+* Tham gia buổi định hướng (Onboarding), nắm rõ quy chế, văn hóa làm việc và lộ trình 12 tuần của chương trình First Cloud AI Journey (FCAJ).
+* Thiết lập môi trường làm việc cá nhân, tạo tài khoản AWS và cấu hình bảo mật nền tảng theo chuẩn AWS Well-Architected.
+* Cài đặt, cấu hình và làm quen với AWS Management Console cũng như công cụ dòng lệnh AWS CLI v2.
 
 ### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 5 | - Gặp mặt Mentor và các thành viên trong chương trình FCAJ.<br>- Phổ biến mục tiêu thực tập, quy định bảo mật, nội quy đơn vị và kế hoạch làm việc 12 tuần.<br>- Đăng ký và kết nối các kênh liên lạc nội bộ (Slack, Discord, GitHub, AWS Study Group). | 01/10/2026 | 01/10/2026 | Sổ tay thực tập FCAJ |
+| 6 | - Khởi tạo tài khoản AWS Free Tier / AWS Builder ID.<br>- Cấu hình bảo mật IAM cơ bản: kích hoạt Multi-Factor Authentication (MFA) cho tài khoản Root, tạo IAM Admin user phục vụ công việc hàng ngày theo nguyên tắc Least Privilege.<br>- Cài đặt và cấu hình AWS CLI v2 trên máy cục bộ (Access Key, Secret Key, default region `ap-southeast-1`).<br>- Thiết lập AWS CloudWatch Billing Alarm & AWS Budgets để giám sát chi phí tài nguyên. | 02/10/2026 | 02/10/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/><br><https://cloudjourney.awsstudygroup.com/> |
 
 ### Kết quả đạt được tuần 1:
-
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Đã tạo và cấu hình AWS Free Tier account thành công.
-
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+* **Nhận thức & Quy trình:**
+  * Hiểu rõ mục tiêu của chương trình thực tập First Cloud AI Journey và các cột mốc đánh giá trong 12 tuần.
+  * Hoàn thiện các kênh trao đổi thông tin, thiết lập môi trường trao đổi kỹ thuật cùng mentor và các bạn thực tập sinh.
+* **Bảo mật & Quản trị tài khoản AWS:**
+  * Đăng ký thành công tài khoản AWS Free Tier.
+  * Thiết lập cơ chế bảo mật nghiêm ngặt cho tài khoản Root với MFA phần mềm (Authenticator App), tuân thủ khuyến nghị không dùng Root account cho các tác vụ thường ngày.
+  * Tạo IAM User có quyền AdministratorAccess, gắn MFA và tạo Access Key an toàn.
+  * Cấu hình AWS Budgets với ngưỡng cảnh báo 0 USD / 1 USD để nhận email thông báo tức thì nếu phát sinh chi phí ngoài Free Tier.
+* **Kỹ năng AWS CLI:**
+  * Cài đặt thành công AWS CLI phiên bản 2 trên máy tính cá nhân.
+  * Cấu hình `aws configure` chuẩn xác với region Singapore (`ap-southeast-1`) và định dạng đầu ra `json`.
+  * Thực thi thành thạo các câu lệnh CLI kiểm tra tài khoản ban đầu:
+    * `aws sts get-caller-identity` (xác thực danh tính người dùng hiện tại).
+    * `aws ec2 describe-regions` (liệt kê danh sách các AWS Region khả dụng).

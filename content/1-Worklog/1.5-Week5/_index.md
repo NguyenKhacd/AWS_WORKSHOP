@@ -1,57 +1,33 @@
 ---
-title: "Week 5 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Worklog Week 5"
+date: 2026-10-26
+weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Objectives of Week 5:
+* Master RESTful API design using Amazon API Gateway and integrate seamlessly with AWS Lambda.
+* Explore and implement AWS AI/ML services (Amazon Comprehend / Amazon Bedrock) for automated Sentiment Analysis on incoming customer feedback.
+* Build a functional Proof of Concept (PoC) for the internship project: **"Multi-channel Automated Customer Feedback Analysis Pipeline"** and finalize the Workshop Proposal.
 
-### Week 5 Objectives:
+### Tasks to be executed this week:
+| Day | Task | Start Date | Completion Date | Reference Materials |
+| --- | --- | --- | --- | --- |
+| Mon | - Overview of Amazon API Gateway: REST vs HTTP APIs, Lambda Proxy Integration, stage deployments, and Cross-Origin Resource Sharing (CORS).<br>- **Hands-on:** Build a REST API endpoint `POST /feedback` that receives JSON payloads from clients and routes them directly to an AWS Lambda backend. | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/> |
+| Tue | - Explore AWS AI Services: Amazon Comprehend (Natural Language Processing - NLP) and Amazon Bedrock (Foundation Models).<br>- Test Amazon Comprehend APIs: `DetectSentiment` (classifying POSITIVE, NEGATIVE, NEUTRAL, MIXED) and `DetectKeyPhrases` (extracting core entities).<br>- Write Python Boto3 scripts to analyze sample customer review texts. | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/comprehend/latest/dg/> |
+| Wed | - **Hands-on: Build an end-to-end Serverless Pipeline:**<br>&emsp;+ API Gateway receives customer reviews.<br>&emsp;+ AWS Lambda parses input and invokes Amazon Comprehend for sentiment detection.<br>&emsp;+ Store full review data and analysis scores into an Amazon DynamoDB table.<br>&emsp;+ If detected sentiment is `NEGATIVE` or indicates critical urgency, Lambda publishes an urgent alert to an Amazon SNS Topic / Webhook. | 28/10/2026 | 28/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Thu | - Configure observability and logging with Amazon CloudWatch Logs & Metrics.<br>- Monitor request volume, latency, and error rates (4XX/5XX) for both API Gateway and Lambda.<br>- Set up a CloudWatch Alarm triggered by sudden surges in negative feedback entries.<br>- Perform end-to-end verification via Postman and cURL. | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/> |
+| Fri | - Synthesize technical research and design the full architecture for the internship project: **Multi-channel Automated Customer Feedback Analysis Pipeline**.<br>- Draft the system architecture diagram and complete the Workshop Proposal documentation.<br>- Present the proposal to Mentors, receiving constructive feedback to guide subsequent weeks. | 30/10/2026 | 30/10/2026 | AWS Architecture Center<br>FCAJ Proposal Guidelines |
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Week 5 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Results achieved in Week 5:
+* **API Gateway & Serverless Integration:**
+  * Successfully designed and deployed a secure REST API with Amazon API Gateway utilizing Lambda Proxy Integration.
+  * Mastered JSON payload handling and CORS configuration for smooth web frontend integration.
+* **Applied Cloud AI Services:**
+  * Acquired solid hands-on experience with Amazon Comprehend for automated sentiment scoring and key phrase extraction.
+  * Demonstrated how managed AI services can be composed within serverless architectures without expensive model training overhead.
+* **Internship Project PoC Implementation:**
+  * Successfully constructed an end-to-end automated pipeline: Client feedback -> API Gateway -> Lambda -> AI Sentiment Analysis -> DynamoDB Persistence -> Immediate Alerting via SNS.
+  * Implemented robust observability using CloudWatch Logs and Alarms.
+  * Finalized a distinctive, production-aligned Workshop Proposal approved by Mentors for the remaining internship duration.

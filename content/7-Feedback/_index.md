@@ -1,47 +1,48 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-12-19
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+Throughout the **Workforce Bootcamp – First Cloud AI Journey (FCAJ)** program at **Amazon Web Services Vietnam Co., Ltd.** (from **October 1, 2026** to **January 1, 2027**), I had a genuinely valuable experience combining **Onsite** work at the office with **Hybrid** flexibility. Below are my personal reflections and constructive suggestions to help improve the program for future cohorts:
 
 ### Overall Evaluation
 
 **1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+The working environment at the AWS office and within the FCAJ community is friendly, professional, and open. Mentors and fellow interns are always willing to discuss ideas, share resources, and help resolve blockers while learning and building systems. The clean and comfortable office space helped me stay focused whenever collaborating with the team onsite. Adding a few more social or team-bonding activities across intern teams would make the community even more connected.
 
 **2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+Mentors provided thoughtful, well-structured guidance on architecture and always encouraged us to investigate documentation and ask questions rather than simply handing over the answer. That approach helped me build real troubleshooting confidence on AWS. The admin team also supported schedules, procedures, and training logistics smoothly throughout the internship.
 
 **3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+Both the bootcamp curriculum and our **AgriPulse AI** project align strongly with my Information Technology major at HCMUTE, while pushing further into production-style serverless cloud architecture that is hard to experience solely inside university courses. I strengthened my core programming, database, and networking foundations while gaining practical skills with modern AWS services.
 
 **4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+Working in a 4-member team helped me grow technically (`AWS Lambda`, `DynamoDB Streams`, `SQS`, `EventBridge Scheduler`, `AWS SAM`, `pytest`) as well as in practical engineering habits: Git/Pull Request collaboration, cross-module integration contracts, AWS cost awareness, and bilingual Workshop documentation. Real-world advice from mentors also gave me clearer direction for my future career path.
 
 **5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+The team culture throughout the program was very positive: everyone respected one another, worked seriously, and kept discussions approachable. During the integration and end-to-end verification phase of **AgriPulse AI**, every member proactively stepped up to verify live data, fix cross-stack issues, and complete the documentation on schedule. It gave me a real sense of shared ownership and teamwork.
 
 **6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+The program offered helpful schedule flexibility (Onsite/Hybrid) so students could balance university classes with internship deliverables. Having access to internal training sessions, technical workshops, and intern support policies was a major plus that helped me stay engaged and complete the program strongly.
 
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+
+* **What did you find most satisfying during your internship?**  
+  What satisfied me most was designing, coding, and deploying a real serverless system live on AWS with a 4-member team — especially seeing my **TV2 module (`AnalysisEngine` & Transactional Outbox)** integrate smoothly end-to-end with data collection (TV1), web/API (TV3), and email notifications (TV4) in the `INT` environment.
+* **What do you think the program should improve for future interns?**  
+  It would be very helpful to include dedicated **early architecture and integration-contract review sessions** so teams align key schemas, payloads, and IAM boundaries earlier and avoid late rework. Adding a couple of cross-team bonding sessions would also strengthen collaboration across cohorts.
+* **If recommending to a friend, would you suggest they intern here? Why or why not?**  
+  **Yes, definitely.** FCAJ gives students a rare opportunity to build directly on real AWS services, work in structured teams with supportive mentors, and graduate with a deployed project and published Workshop rather than theory alone.
 
 ---
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+
+* **Suggestions to improve the internship experience:** Provide a concise project kickoff checklist (Git conventions, stack/resource naming, early `AWS Budgets` setup, and a lightweight integration-contract template), paired with mid-term cross-team reviews and more team-bonding activities.
+* **Continuing with the program:** I would love to stay connected with the **First Cloud AI Journey (FCAJ)** community, join future deep-dive workshops, and share my experience with incoming cohorts.
+* **Thank you note:** Sincere thanks to **AWS Vietnam**, the mentors, the admin team, and my **AgriPulse AI** teammates for the guidance, encouragement, and collaboration that made this internship truly meaningful and memorable.

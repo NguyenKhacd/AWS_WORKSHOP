@@ -1,57 +1,33 @@
 ---
-title: "Week 3 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Worklog Week 3"
+date: 2026-10-12
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Objectives of Week 3:
+* Gain fundamental knowledge of cloud networking using Amazon Virtual Private Cloud (VPC).
+* Design and implement a secure, multi-tier Custom VPC isolating Public and Private subnets across multiple Availability Zones.
+* Master core routing and network security components: Internet Gateway (IGW), Route Tables, NAT Gateway, Bastion Hosts, Security Groups, and Network ACLs.
 
-### Week 3 Objectives:
+### Tasks to be executed this week:
+| Day | Task | Start Date | Completion Date | Reference Materials |
+| --- | --- | --- | --- | --- |
+| Mon | - Overview of Amazon VPC: IPv4 CIDR notation, subnetting, Multi-AZ high availability.<br>- Analyze standard AWS networking models: Public Subnets vs Private Subnets in 2-tier and 3-tier architectures. | 12/10/2026 | 12/10/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/> |
+| Tue | - Study routing mechanisms with Route Tables and Internet Gateways (IGW).<br>- **Hands-on:** Build a Custom VPC (`10.0.0.0/16`) spanning 2 Availability Zones (`ap-southeast-1a` and `ap-southeast-1b`).<br>- Provision 2 Public Subnets and 2 Private Subnets.<br>- Create and attach an Internet Gateway, then configure the Public Route Table to route `0.0.0.0/0` outbound traffic through the IGW. | 13/10/2026 | 13/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Wed | - Understand NAT Gateway functionality: allowing private instances outbound access for software patches while preventing inbound public connections.<br>- Evaluate NAT Gateway high availability and cost considerations.<br>- **Hands-on:** Launch a NAT Gateway in the Public Subnet (with Elastic IP attached), configure the Private Route Table default route (`0.0.0.0/0`) pointing to the NAT Gateway. | 14/10/2026 | 14/10/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html> |
+| Thu | - Compare AWS network security layers: Security Groups (stateful, instance/ENI level) vs Network ACLs (stateless, subnet level).<br>- **Hands-on:** Provision a Bastion Host (Jump Box) in the Public Subnet.<br>- Launch an isolated EC2 instance in the Private Subnet without a public IP.<br>- Perform SSH jump connectivity (Local -> Bastion -> Private EC2) and verify outbound internet access via NAT Gateway. | 15/10/2026 | 15/10/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Security.html> |
+| Fri | - Perform end-to-end network verification and connectivity troubleshooting.<br>- Conceptual introduction to advanced networking: VPC Peering and VPC Endpoints.<br>- Resource teardown (delete NAT Gateway, release Elastic IP, terminate instances, delete VPC) to prevent costs. | 16/10/2026 | 16/10/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Week 3 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Results achieved in Week 3:
+* **Cloud Network Architecture Design:**
+  * Mastered IPv4 CIDR blocks and subnet segmentation best practices on AWS.
+  * Successfully built a resilient, production-ready Multi-AZ Custom VPC from scratch.
+* **Routing & Secure Internet Access:**
+  * Mastered the operational workflows of Internet Gateways and NAT Gateways.
+  * Configured isolated route tables, verifying that private subnet instances access external software repositories without exposing inbound entry points.
+* **Network Defense & Isolated Host Administration:**
+  * Clearly distinguished between stateful Security Groups and stateless Network ACLs.
+  * Successfully set up and utilized a Bastion Host for secure private subnet server administration.
+  * Developed practical troubleshooting techniques for route tables, CIDR collisions, and security group filtering.

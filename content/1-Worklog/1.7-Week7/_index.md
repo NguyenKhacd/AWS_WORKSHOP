@@ -1,57 +1,31 @@
 ---
-title: "Week 7 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Worklog Week 7"
+date: 2026-11-09
+weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Objectives of Week 7:
+* Integrate Amazon Bedrock Generative AI (Anthropic Claude 3 Haiku / Amazon Titan) to enrich analytics: automatically synthesize feedback summaries and draft actionable customer resolutions.
+* Optimize Amazon DynamoDB schemas with Global Secondary Indexes (GSIs) for real-time reporting queries.
+* Exploit DynamoDB Streams paired with AWS Lambda to establish instantaneous alerting on severe negative feedback entries.
 
-### Week 7 Objectives:
+### Tasks to be executed this week:
+| Day | Task | Start Date | Completion Date | Reference Materials |
+| --- | --- | --- | --- | --- |
+| Mon | - Overview of Amazon Bedrock Generative AI: Foundation Model (FM) capabilities, configuring Model Access permissions (Anthropic Claude 3 Haiku, Amazon Titan Text).<br>- Research Prompt Engineering techniques to instruct the LLM to generate concise 1-2 sentence summaries and professional remediation suggestions. | 09/11/2026 | 09/11/2026 | <https://docs.aws.amazon.com/bedrock/latest/userguide/> |
+| Tue | - **Hands-on AI Integration:**<br>&emsp;+ Develop a Python Boto3 module invoking Bedrock InvokeModel / Converse APIs.<br>&emsp;+ Harmonize sentiment scoring from Amazon Comprehend with deeper generative insights from Bedrock.<br>&emsp;+ Package the Lambda handler with least-privilege IAM permissions (`bedrock:InvokeModel`). | 10/11/2026 | 10/11/2026 | <https://docs.aws.amazon.com/bedrock/latest/userguide/inference.html> |
+| Wed | - Enhance the DynamoDB `CustomerFeedback` schema: create Global Secondary Indexes (GSIs) `Channel-Timestamp-Index` (querying by intake channel) and `Sentiment-Timestamp-Index` (filtering NEGATIVE reviews rapidly).<br>- Validate query performance improvements versus costly table scans. | 11/11/2026 | 11/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html> |
+| Thu | - Study change-data-capture mechanisms with Amazon DynamoDB Streams.<br>- **Hands-on:** Enable DynamoDB Streams (`NEW_AND_OLD_IMAGES` view type) on the `CustomerFeedback` table.<br>- Deploy a specialized Lambda consumer listening to stream records: automatically detect `CRITICAL_NEGATIVE` records and broadcast urgent alerts via SNS to support teams. | 12/11/2026 | 12/11/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html> |
+| Fri | - Implement Unit Tests (using PyTest) and end-to-end integration tests validating AI execution and stream triggers.<br>- Measure AI inference latency and record Bedrock token consumption metrics for operational cost estimation.<br>- Clean up test artifacts and commit integration test suites to the repository. | 13/11/2026 | 13/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Week 7 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Results achieved in Week 7:
+* **Generative AI Applied to Cloud Solutions:**
+  * Mastered the invocation and runtime orchestration of Large Language Models (LLMs) via Amazon Bedrock inside serverless environments.
+  * Significantly enhanced business value by delivering automated root-cause summarization and resolution drafting alongside raw sentiment classification.
+* **Advanced NoSQL Database Engineering:**
+  * Implemented performant Global Secondary Indexes (GSIs), achieving single-digit millisecond query latencies while cutting Read Capacity Unit consumption.
+  * Engineered real-time reactive workflows using DynamoDB Streams without burdening primary write paths.
+* **Code Reliability & Cost Awareness:**
+  * Established automated test coverage and benchmarked token utilization patterns for accurate ongoing operational expenditure modeling.

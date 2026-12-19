@@ -1,4 +1,4 @@
-baseURL = "https://workshop-sample.awsfcaj.com/"
+baseURL = "https://nguyenkhacd.github.io/AWS_WORKSHOP/"
 relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "en"

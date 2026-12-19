@@ -1,57 +1,31 @@
 ---
-title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Worklog Week 9"
+date: 2026-11-23
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+### Objectives of Week 9:
+* Transform all manually provisioned cloud resources into version-controlled Infrastructure as Code (IaC) templates using Terraform or AWS Cloud Development Kit (CDK).
+* Implement continuous integration and continuous deployment (CI/CD) pipelines using GitHub Actions to streamline software release cycles.
+* Execute stress testing to evaluate the auto-scaling characteristics and concurrency performance of the serverless architecture.
 
-### Week 9 Objectives:
+### Tasks to be executed this week:
+| Day | Task | Start Date | Completion Date | Reference Materials |
+| --- | --- | --- | --- | --- |
+| Mon | - Study Infrastructure as Code (IaC) methodologies: evaluate CloudFormation, AWS CDK, and HashiCorp Terraform.<br>- Configure remote state storage on Amazon S3 and implement concurrency state locking with Amazon DynamoDB to support collaborative engineering. | 23/11/2026 | 23/11/2026 | <https://developer.hashicorp.com/terraform/docs> |
+| Tue | - **Author IaC Resource Definitions:**<br>&emsp;+ Identity & Security: IAM execution roles, Cognito User Pool.<br>&emsp;+ Storage & Messaging: DynamoDB table with GSIs/Streams, SQS queue with DLQ, SNS alerting topic.<br>&emsp;+ Compute & Ingestion: AWS Lambda functions (defining memory, timeouts, environment variables), Amazon API Gateway REST API. | 24/11/2026 | 24/11/2026 | <https://docs.aws.amazon.com/cdk/v2/guide/home.html> |
+| Wed | - Execute syntax validation and automated deployment via CLI (`terraform plan` & `apply` or `cdk deploy`).<br>- Verify system-wide resource state integrity post-deployment, ensuring complete functional parity with previous manual configurations. | 25/11/2026 | 25/11/2026 | <https://cloudjourney.awsstudygroup.com/> |
+| Thu | - **Build CI/CD Pipeline with GitHub Actions:**<br>&emsp;+ Establish automated workflows triggered on pull requests and pushes to `main`.<br>&emsp;+ Integrate code quality checks (flake8/black) and automated unit test executions.<br>&emsp;+ Automate Lambda code packaging and AWS deployments securely via GitHub OIDC federation (eliminating long-term AWS static credentials). | 26/11/2026 | 26/11/2026 | <https://github.com/features/actions> |
+| Fri | - Execute load and stress testing using Locust / Artillery, dispatching 1,000+ concurrent feedback requests.<br>- Inspect API Gateway latency profiles and Lambda concurrency auto-scaling dynamics; observe DynamoDB On-Demand capacity responsiveness.<br>- Document performance findings and finalize IaC maintenance guides. | 27/11/2026 | 27/11/2026 | <https://docs.aws.amazon.com/lambda/latest/dg/monitoring-concurrency.html> |
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
-
-### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-
-
-### Week 9 Achievements:
-
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
-
-* Successfully created and configured an AWS Free Tier account.
-
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+### Results achieved in Week 9:
+* **Production-Grade Infrastructure as Code (IaC):**
+  * Automated 100% of cloud resource lifecycle management through modular, version-controlled IaC codebases.
+  * Achieved rapid environment replication capabilities, drastically eliminating human configuration errors.
+* **DevSecOps-Aligned CI/CD Automation:**
+  * Established secure continuous deployment workflows via GitHub Actions and AWS IAM OpenID Connect (OIDC) authentication.
+  * Embedded automated testing and linting gates prior to production deployments.
+* **Proven Serverless Elasticity:**
+  * Confirmed that the architecture effortlessly absorbs high burst loads, scaling automatically without operational intervention or service degradation.
