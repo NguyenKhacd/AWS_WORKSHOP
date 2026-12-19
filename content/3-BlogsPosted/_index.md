@@ -12,10 +12,10 @@ Below is the compilation of **3 technical blogs** independently researched, auth
 
 ---
 
-### 1. [Blog 1 - API Gateway + VPC Link + Internal ALB: Moving Backends into Private Subnets Instead of Exposing Public IPs](3.1-blog1/)
-* **Category:** Cloud Networking & Microservices Security on AWS (Private Integration).
-* **Summary:** Analyzes bypass and attack-surface risks when exposing public ALBs behind API Gateway, and demonstrates how **API Gateway VPC Link** (HTTP API v2) connects directly to an **Internal ALB** and private EC2/ECS backends inside isolated Private Subnets with strict Security Group chaining.
-* **Published on:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj)
+### 1. [Blog 1 - From Chatbot to Autonomous Agent: Exploring Kiro Crew Bots](3.1-blog1/)
+* **Category:** AI Agentic Workflows & Cloud Automation (Kiro Crew Bots).
+* **Summary:** Explores the shift from traditional chatbots to **Autonomous AI Agents** using **Kiro Crew Bots** — covering the 7 core components (`Identity`, `Memory`, `Workspace`, `Goals`, `Milestones`, `Workers`, `Schedules`), **Persistent Memory**, **Heartbeat**, **Worker Agents**, a conceptual **AI DevOps Assistant** on AWS, and 5 operational challenges (Security, Reliability, Cost, Observability, Human-in-the-loop).
+* **Published on:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162)
 
 ---
 
@@ -36,6 +36,6 @@ Below is the compilation of **3 technical blogs** independently researched, auth
 ### Summary of Published Proofs:
 | No. | Blog Title | Category | Publish Date | Documentation Link |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | API Gateway + VPC Link + Internal ALB | Private Networking & Security | 25/11/2026 | [Read Full Blog](3.1-blog1/) |
+| 1 | From Chatbot to Autonomous Agent: Kiro Crew Bots | AI Agentic Workflows | 09/12/2026 | [Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162) \| [Read Blog](3.1-blog1/) |
 | 2 | FinOps Strategies for Serverless & NoSQL | Cost Optimization | 05/11/2026 | [Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350424465722512/) \| [Read Blog](3.2-blog2/) |
 | 3 | Asynchronous Decoupling with SQS & EventBridge | Real-world Architecture | 25/11/2026 | [Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350425189055773/) \| [Read Blog](3.3-blog3/) |

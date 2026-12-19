@@ -12,10 +12,10 @@ Dưới đây là danh mục **3 bài blog kỹ thuật** do sinh viên tự ngh
 
 ---
 
-### 1. [Blog 1 - API Gateway + VPC Link + Internal ALB: Đưa Backend vào Private Subnet thay vì mở Public IP](3.1-blog1/)
-* **Chủ đề:** Kiến trúc mạng & Bảo mật Microservices trên AWS (Private Integration).
-* **Tóm tắt:** Bài viết phân tích rủi ro khi đặt Application Load Balancer (ALB) công khai phía sau API Gateway và hướng dẫn cơ chế kết nối bảo mật bằng **API Gateway VPC Link** (HTTP API v2) đi thẳng vào **Internal ALB** và các máy chủ EC2/ECS trong Private Subnet. Đảm bảo cô lập hoàn toàn tầng ứng dụng khỏi Internet công cộng bằng Security Group chaining.
-* **Đăng tải tại:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj)
+### 1. [Blog 1 - From Chatbot to Autonomous Agent: Tìm hiểu Kiro Crew Bots](3.1-blog1/)
+* **Chủ đề:** AI Agentic Workflow & Tự động hóa trên Cloud (Kiro Crew Bots).
+* **Tóm tắt:** Bài viết phân tích sự chuyển dịch từ Chatbot truyền thống sang **Autonomous AI Agent** thông qua mô hình **Kiro Crew Bots** — trình bày 7 thành phần cốt lõi (`Identity`, `Memory`, `Workspace`, `Goals`, `Milestones`, `Workers`, `Schedules`), các cơ chế **Persistent Memory**, **Heartbeat**, **Worker Agents**, ví dụ ứng dụng **AI DevOps Assistant** trên AWS cùng 5 thách thức kiểm soát (Security, Reliability, Cost, Observability, Human-in-the-loop).
+* **Đăng tải tại:** [AWS Study Group Vietnam - Facebook Group](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162)
 
 ---
 
@@ -36,6 +36,6 @@ Dưới đây là danh mục **3 bài blog kỹ thuật** do sinh viên tự ngh
 ### Bảng tổng hợp minh chứng bài đăng:
 | STT | Tên bài Blog | Nhóm nội dung | Ngày đăng | Minh chứng liên kết |
 | :---: | :--- | :--- | :---: | :--- |
-| 1 | API Gateway + VPC Link + Internal ALB | Mạng & Bảo mật Private | 25/11/2026 | [Xem bài viết chi tiết](3.1-blog1/) |
+| 1 | From Chatbot to Autonomous Agent: Kiro Crew Bots | AI Agentic Workflow | 09/12/2026 | [Link Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162) \| [Xem bài viết](3.1-blog1/) |
 | 2 | Chiến lược FinOps cho Serverless & NoSQL | Tối ưu chi phí | 05/11/2026 | [Link Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350424465722512/) \| [Xem bài viết](3.2-blog2/) |
 | 3 | Pipeline Bất đồng bộ với SQS & EventBridge | Bài toán thực tế | 25/11/2026 | [Link Facebook Post](https://www.facebook.com/groups/awsstudygroupfcj/permalink/2350425189055773/) \| [Xem bài viết](3.3-blog3/) |

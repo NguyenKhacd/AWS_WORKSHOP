@@ -1,89 +1,133 @@
 ---
 title: "Blog 1"
-date: 2026-10-15
+date: 2026-12-09
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# API GATEWAY + VPC LINK + INTERNAL ALB: ĐƯA BACKEND VÀO PRIVATE SUBNET THAY VÌ MỞ PUBLIC IP
+# FROM CHATBOT TO AUTONOMOUS AGENT: TÌM HIỂU KIRO CREW BOTS
+
+Bạn đã bao giờ tưởng tượng một AI không chỉ trả lời câu hỏi khi được yêu cầu, mà còn có thể **ghi nhớ mục tiêu**, **chủ động kiểm tra tiến độ** và **tiếp tục thực hiện công việc** ngay cả khi bạn không mở cuộc trò chuyện?
+
+Đó chính là hướng tiếp cận của **Autonomous AI Agent** — một bước tiến đáng chú ý trong quá trình phát triển các hệ thống AI hiện đại. Một ví dụ tiêu biểu cho mô hình này là **Bots trong Kiro Crew**.
 
 ---
 
-## 1. Tại sao không nên để API Gateway gọi qua Public ALB?
-Khi triển khai ứng dụng Backend (EC2 hoặc ECS) trên AWS, nhiều lập trình viên mới thường đặt Application Load Balancer (ALB) ở Public Subnet (`internet-facing`) để Amazon API Gateway gọi vào qua URL công khai. Cách này chạy được ngay, nhưng tồn tại 3 rủi ro lớn:
-1. **Mở rộng bề mặt tấn công (Attack Surface):** ALB bắt buộc phải sở hữu Public IP và nằm trên Route Table có Internet Gateway. Bất kỳ ai biết được DNS mặc định của ALB đều có thể gửi request trực tiếp tới ALB, đi vòng qua toàn bộ lớp bảo vệ của API Gateway (Rate Limiting, API Key, JWT/Cognito Authorizer).
-2. **Phức tạp cấu hình chống bypass:** Để chặn người dùng gọi thẳng vào ALB, bạn phải cấu hình thêm Custom Header bí mật (`X-Origin-Verify`) từ API Gateway và tạo Listener Rule trên ALB để chặn request thiếu header — hoặc gắn AWS WAF lên cả hai nơi, gây tốn kém chi phí và khó xoay vòng secret.
-3. **Định tuyến vòng qua Internet:** Lưu lượng phải đi vòng từ AWS Edge ra mạng Internet công cộng rồi mới quay ngược vào lại VPC, thay vì đi hoàn toàn trong mạng xương sống nội bộ của AWS.
+## 1. Từ Chatbot đến Autonomous AI Agent
+
+Để hiểu rõ sự khác biệt, hãy so sánh hai cách làm việc giữa **Chatbot truyền thống** và **Autonomous AI Agent**:
+
+| Tiêu chí | Chatbot truyền thống | Autonomous AI Agent |
+| :--- | :--- | :--- |
+| **Cách khởi tạo** | Người dùng gửi từng câu hỏi hoặc yêu cầu rời rạc | Người dùng xác định mục tiêu cần đạt được |
+| **Cơ chế xử lý** | AI xử lý và trả về câu trả lời cho từng prompt | Agent phân tích và xây dựng kế hoạch thực hiện |
+| **Khả năng hành động** | Chủ yếu phản hồi văn bản | Có thể sử dụng công cụ (tools) để thực hiện nhiệm vụ |
+| **Tính chủ động** | Khi muốn làm việc mới, người dùng phải tiếp tục gửi prompt | Theo dõi tiến độ và tự tiếp tục xử lý theo cơ chế đã cấu hình |
+| **Ngữ cảnh & bộ nhớ** | Giới hạn trong từng phiên làm việc riêng lẻ | Ghi nhớ thông tin để duy trì tính liên tục giữa các phiên |
+
+Điểm khác biệt quan trọng không chỉ nằm ở khả năng trả lời thông minh hơn, mà ở việc AI chuyển từ mô hình **phản hồi theo yêu cầu** sang mô hình **thực hiện công việc hướng mục tiêu**.
+
+![Kiến trúc Autonomous Agent](/images/3-BlogsPosted/3.1-Blog1/autonomous-agent-architecture.png)
 
 ---
 
-## 2. VPC Link & Luồng đi của gói tin (Under the Hood)
-AWS cung cấp tính năng **API Gateway VPC Link** để kết nối trực tiếp từ API Gateway vào các tài nguyên nằm hoàn toàn trong Private Subnet (không Public IP, không Internet Gateway):
+## 2. Kiro Crew Bots là gì?
 
-```
-User / Browser ──(HTTPS :443)──► API Gateway ──(Private Integration)──► VPC Link (ENI) ──(HTTP :80)──► Internal ALB ──(HTTP :8080)──► Private EC2/ECS
-```
+**Kiro Crew Bot** là một dạng **Persistent AI Agent** được thiết kế để duy trì mục tiêu và ngữ cảnh làm việc trong thời gian dài.
 
-Luồng đi thực tế của một request từ người dùng vào backend diễn ra qua 4 bước:
-1. **Lớp biên:** User / Browser gửi request `HTTPS (:443)` tới Amazon API Gateway (`api.example.com`). API Gateway thực hiện TLS Termination, xác thực JWT Token (Cognito) và kiểm tra giới hạn tốc độ (Throttling).
-2. **Cầu nối Private:** API Gateway chuyển tiếp request qua **Private Integration** sử dụng **VPC Link**. Về bản chất, AWS tự động tạo các Elastic Network Interface (ENI) mang IP nội bộ (ví dụ `10.0.1.x`, `10.0.2.x`) đặt trực tiếp trong Private Subnets của VPC bạn.
-3. **Điều phối nội bộ:** Từ VPC Link ENI, traffic đi hoàn toàn trong mạng nội bộ VPC (`HTTP :80` hoặc HTTPS nội bộ) thẳng tới **Internal ALB** (`Scheme: internal`).
-4. **Tầng ứng dụng:** Internal ALB kiểm tra Health Check và cân bằng tải xuống cụm `EC2 / ECS Backend 1 (10.0.1.10:8080)` ở AZ-a và `Backend 2 (10.0.2.20:8080)` ở AZ-b.
+Thay vì chỉ tạo một cuộc hội thoại rồi kết thúc, mỗi Bot duy trì một môi trường làm việc riêng với **7 thành phần cốt lõi**:
 
----
+* **Identity:** Danh tính, tên và cấu hình riêng của Bot.
+* **Memory:** Lưu trữ thông tin và kinh nghiệm rút ra trong quá trình làm việc.
+* **Workspace:** Không gian chứa các tài liệu và dữ liệu phục vụ công việc.
+* **Goals:** Những mục tiêu dài hạn mà Bot cần hoàn thành.
+* **Milestones:** Các cột mốc giúp chia nhỏ và theo dõi tiến độ.
+* **Workers:** Các Agent con thực hiện những nhiệm vụ cụ thể được phân công.
+* **Schedules:** Lịch trình thực hiện công việc định kỳ.
 
-## 3. HTTP API (v2) hay REST API (v1) khi dùng VPC Link?
-Đây là điểm đánh đổi kiến trúc (trade-off) rất dễ nhầm lẫn khi thiết kế:
-* **REST API (v1):** VPC Link bắt buộc phải trỏ tới một **Network Load Balancer (NLB)**. Nếu backend cần tính năng định tuyến Layer 7 (path-based routing) của ALB, bạn phải nối chuỗi: `API Gateway -> VPC Link -> NLB -> ALB -> EC2`. Kiến trúc này tốn thêm chi phí cố định cho NLB (~16–20 USD/tháng) và tăng thêm một hop mạng.
-* **HTTP API (v2):** Hỗ trợ VPC Link kết nối **trực tiếp tới Internal ALB** (hoặc AWS Cloud Map) thông qua VPC Link ENI mà không cần NLB trung gian — giúp loại bỏ hoàn toàn chi phí NLB, giảm độ trễ và tiết kiệm tới ~70% chi phí gọi API Gateway.
-* **Trade-off cần lưu ý:** HTTP API không có sẵn một số tính năng nâng cao của REST API như Request Schema Validation phức tạp, API Gateway Response Caching hay Resource Policy cho Private API. Nếu hệ thống chỉ cần JWT/Cognito Auth + Rate Limiting + định tuyến vào Internal ALB, HTTP API (v2) là lựa chọn tối ưu nhất.
+Nhờ các thành phần này, Bot không chỉ xử lý một yêu cầu đơn lẻ mà còn duy trì được một quy trình làm việc liên tục.
+
+![Giao diện Kiro Crew Bots](/images/3-BlogsPosted/3.1-Blog1/kiro-crew-bots-ui.png)
 
 ---
 
-## 4. Phòng thủ chiều sâu & 3 lỗi hay gặp khi triển khai thực tế
-Để hệ thống vận hành an toàn theo nguyên tắc Least Privilege, ta áp dụng **Security Group Chaining**:
-* **Security Group của VPC Link ENI:** Chỉ mở Outbound tới đúng port `80`/`443` của SG gắn trên Internal ALB.
-* **Security Group của Internal ALB:** Inbound **không** mở `0.0.0.0/0` và cũng **không** mở cả dải VPC `10.0.0.0/16` — chỉ cho phép duy nhất nguồn từ SG của VPC Link ENI.
-* **Security Group của EC2/ECS Backend:** Inbound chỉ mở port ứng dụng (`HTTP :8080`) từ đúng SG của Internal ALB.
+## 3. Những cơ chế đáng chú ý của Kiro Crew Bots
 
-**3 cạm bẫy hay gặp gây lỗi `503 Service Unavailable` hoặc `504 Gateway Timeout`:**
-1. **Quên kiểm tra Health Check:** Internal ALB cần gọi endpoint `/health` vào port `8080` của Backend. Nếu Target Group cấu hình sai path (trả về `404`/`302` thay vì `200`) hoặc SG Backend thiếu rule cho phép ALB check, toàn bộ target sẽ báo `Unhealthy` và API Gateway trả `503`.
-2. **Đặt VPC Link chỉ ở 1 AZ:** Nếu AZ đó gặp sự cố hoặc subnet hết IP rảnh để cấp cho ENI, toàn bộ API sẽ gián đoạn. Luôn gán VPC Link vào ít nhất 2 Private Subnets trên 2 AZs khác nhau.
-3. **Chạm ngưỡng Timeout 30 giây & Payload 10 MB:** API Gateway có hard limit timeout là 30 giây và payload tối đa 10 MB. Với các tác vụ xử lý nặng quá 30s, hãy chuyển sang bất đồng bộ (SQS/Lambda) thay vì giữ kết nối qua VPC Link.
+### 3.1. Persistent Memory — Bộ nhớ dài hạn
+Một trong những hạn chế lớn nhất khi làm việc với AI thông thường là phải cung cấp lại toàn bộ ngữ cảnh mỗi khi mở một phiên mới. **Kiro Crew** giải quyết vấn đề này bằng cơ chế **Persistent Memory**, cho phép Bot ghi nhớ:
+* Thông tin tổng quan về dự án.
+* Những quy tắc và hướng dẫn làm việc.
+* Các quyết định kỹ thuật đã được thống nhất.
+* Kinh nghiệm và thông tin hữu ích từ những lần thực hiện trước.
+
+Nhờ đó, tính liên tục được duy trì xuyên suốt vòng đời công việc.
+
+### 3.2. Goals & Milestones — Quản lý mục tiêu
+Thay vì ra lệnh từng thao tác nhỏ, người dùng có thể giao cho Bot một mục tiêu dài hạn.
+
+> **Ví dụ:** *"Mỗi tuần kiểm tra repository, tìm các lỗi tiềm ẩn, phân tích nguyên nhân và đề xuất phương án khắc phục."*
+
+Từ mục tiêu này, Bot có thể tự lập kế hoạch, chia nhỏ thành các **milestones** và theo dõi tiến độ hoàn thành theo từng giai đoạn.
+
+### 3.3. Heartbeat — Cơ chế hoạt động chủ động
+**Heartbeat** cho phép Bot được kích hoạt định kỳ để rà soát trạng thái công việc và xác định những nhiệm vụ cần tiếp tục xử lý:
+* Kiểm tra các nhiệm vụ còn tồn đọng.
+* Theo dõi tiến độ các mục tiêu hiện hành.
+* Xác định công việc tiếp theo cần thực hiện.
+* Cập nhật tình trạng thực hiện.
+
+Khác với mô hình thụ động chờ người dùng gửi prompt, Bot có thể **chủ động thức dậy** theo đúng chu kỳ đã cấu hình.
+
+### 3.4. Worker Agents — Phân công công việc
+Kiro Crew cho phép Bot chính điều phối nhiều **Worker Agents** chạy song song cho từng mảng chuyên biệt. Ví dụ, một Bot quản lý dự án có thể phân công:
+* **Worker 1:** Phân tích Backend.
+* **Worker 2:** Kiểm tra Frontend.
+* **Worker 3:** Phân tích Database.
+* **Worker 4:** Kiểm tra các vấn đề bảo mật.
+
+Bot chính giữ vai trò điều phối, theo dõi và tổng hợp kết quả từ tất cả các Worker.
 
 ---
 
-## 5. Cấu hình tham chiếu (AWS CLI) & Checklist Review
+## 4. Ví dụ thực tế: Xây dựng AI DevOps Assistant
 
-```bash
-# 1. Tạo VPC Link đặt trong Private Subnets (Multi-AZ)
-aws apigatewayv2 create-vpc-link \
-  --name private-backend-vpclink \
-  --subnet-ids subnet-0aaa1111 subnet-0bbb2222 \
-  --security-group-ids sg-vpclink123
+Hãy tưởng tượng bạn triển khai một ứng dụng trên **AWS** và muốn có một AI Agent hỗ trợ theo dõi vận hành hệ thống. Bạn có thể cấu hình một Bot với mục tiêu:
 
-# 2. Tạo Private Integration trỏ tới Internal ALB Listener ARN
-aws apigatewayv2 create-integration \
-  --api-id <API_ID> \
-  --integration-type HTTP_PROXY \
-  --integration-method ANY \
-  --connection-type VPC_LINK \
-  --connection-id <VPC_LINK_ID> \
-  --integration-uri arn:aws:elasticloadbalancing:ap-southeast-1:123456789012:listener/app/internal-alb/abc/def
-```
+> *"Theo dõi tình trạng vận hành của hệ thống AWS, phân tích các lỗi phát sinh và gửi báo cáo hằng ngày."*
 
-**4 câu hỏi review kiến trúc Private Integration:**
-1. Backend ALB đang đặt ở chế độ `internet-facing` hay `internal`?
-2. VPC Link ENI đã được rải đều trên ít nhất 2 Availability Zones (Private Subnets) và kiểm tra số lượng IP khả dụng trong subnet chưa?
-3. Security Group trên Internal ALB đã khóa chặt Inbound chỉ nhận traffic từ SG của VPC Link chưa, hay đang mở cả dải CIDR VPC `10.0.0.0/16`?
-4. Đã chọn đúng HTTP API (v2) để đi thẳng vào Internal ALB nhằm tiết kiệm chi phí NLB trung gian, và kiểm soát giới hạn timeout 30s chưa?
+Bot có thể được tổ chức với các nhiệm vụ cụ thể:
+* Theo dõi trạng thái **EC2**.
+* Phân tích **CloudWatch Logs**.
+* Kiểm tra lỗi phát sinh trong **CI/CD Pipeline**.
+* Tổng hợp các vấn đề cần chú ý.
+* Gửi báo cáo định kỳ qua **Telegram** hoặc **Slack**.
+
+Khi được kết nối với các công cụ và dịch vụ phù hợp, Bot có thể trở thành một trợ lý đắc lực hỗ trợ vận hành hệ thống.
+
+{{% notice warning %}}
+**Lưu ý bảo mật:** Đây là mô hình ứng dụng đề xuất. Mọi thao tác trên AWS cần được cấu hình thông qua công cụ tích hợp và **IAM permissions** tối thiểu phù hợp (**Least Privilege**). Không nên mặc định cấp toàn quyền thực thi cho AI.
+{{% /notice %}}
+
+---
+
+## 5. Liệu Autonomous AI Agent có thể hoạt động hoàn toàn độc lập?
+
+Mặc dù có khả năng tự thực hiện nhiều công việc lặp lại, Autonomous AI Agent vẫn đối mặt với 5 thách thức quan trọng cần kiểm soát:
+* **Security:** Kiểm soát chặt chẽ quyền truy cập vào hệ thống và dữ liệu.
+* **Reliability:** Agent có thể đưa ra quyết định sai hoặc thực hiện hành động ngoài ý muốn.
+* **Cost:** Các lần thực thi định kỳ (Heartbeat/Schedules) và nhiều Worker chạy song song có thể làm tăng chi phí AI inference.
+* **Observability:** Cần theo dõi đầy đủ lịch sử hoạt động, kết quả và lỗi của Agent.
+* **Human-in-the-loop:** Những hành động quan trọng hoặc có rủi ro cao vẫn cần sự kiểm tra và phê duyệt của con người.
+
+Vì vậy, mục tiêu đúng đắn không phải là để AI tự do thực hiện mọi thứ, mà là xây dựng một hệ thống **có khả năng tự động hóa nhưng luôn nằm trong phạm vi kiểm soát**.
 
 ---
 
 ## 6. Tài liệu tham khảo (References)
-* [Amazon API Gateway - Working with VPC links for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vpc-links.html)
-* [Amazon API Gateway - Private integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html)
-* [Elastic Load Balancing - Internal Application Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html)
-* [Amazon API Gateway - Choosing between HTTP APIs and REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
-* [AWS Architecture Center - Building Private Microservices with API Gateway](https://aws.amazon.com/architecture/)
+
+* [Bài đăng gốc trên AWS Study Group Vietnam (Facebook Group, 09/12/2026)](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162)
+* [Kiro Crew – Trang giới thiệu chính thức](https://kiro.dev/crew/)
+* [GitHub – kirodotdev/KiroCrew](https://github.com/kirodotdev/KiroCrew)
+* [Kiro Crew Documentation](https://kiro.dev/docs/crew/)
+* [Introducing bots in Kiro Crew (Kiro Blog)](https://kiro.dev/blog/crew-bots/)

@@ -1,89 +1,133 @@
 ---
 title: "Blog 1"
-date: 2026-10-15
+date: 2026-12-09
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
-# API GATEWAY + VPC LINK + INTERNAL ALB: MOVING BACKENDS INTO PRIVATE SUBNETS INSTEAD OF EXPOSING PUBLIC IPS
+# FROM CHATBOT TO AUTONOMOUS AGENT: EXPLORING KIRO CREW BOTS
+
+Have you ever imagined an AI that does not merely answer questions on demand, but can also **remember long-term goals**, **proactively track progress**, and **continue executing work** even when you are not actively chatting with it?
+
+That is the paradigm behind **Autonomous AI Agents** — a significant step forward in modern AI system design. A compelling example of this model is **Bots in Kiro Crew**.
 
 ---
 
-## 1. Why Avoid Exposing a Public ALB Behind API Gateway?
-When deploying backend microservices on EC2 or ECS, teams frequently configure an internet-facing Application Load Balancer (ALB) in Public Subnets so Amazon API Gateway can invoke it over a public DNS endpoint. While easy to set up, this introduces three critical drawbacks:
-1. **Expanded Attack Surface:** The ALB requires a public IP and an Internet Gateway route. Anyone discovering the ALB DNS name can send requests directly to it, bypassing API Gateway controls (Rate Limiting, API Keys, Cognito/Lambda Authorizers).
-2. **Complex Anti-Bypass Workarounds:** Blocking direct ALB access requires injecting custom secret headers (`X-Origin-Verify`) and maintaining ALB listener rules—or duplicating AWS WAF rules across both API Gateway and the ALB, increasing cost and secret-rotation overhead.
-3. **Public Internet Routing:** Traffic leaves the AWS edge and routes over the public internet rather than remaining entirely within the AWS private network backbone.
+## 1. From Chatbot to Autonomous AI Agent
+
+To highlight the difference, compare how a **traditional Chatbot** operates versus an **Autonomous AI Agent**:
+
+| Dimension | Traditional Chatbot | Autonomous AI Agent |
+| :--- | :--- | :--- |
+| **Triggering** | User sends individual, ad-hoc questions or requests | User defines the target goal to achieve |
+| **Processing** | Processes and returns an answer per prompt | Analyzes the goal and constructs an execution plan |
+| **Action Capability** | Primarily text-based responses | Can invoke tools to carry out tasks |
+| **Proactiveness** | Requires a new user prompt for every next step | Tracks progress and continues work on configured schedules |
+| **Context & Memory** | Often limited to a single chat session | Retains memory to maintain continuity across sessions |
+
+The key distinction is not just smarter replies — it is shifting AI from a **request-response model** to a **goal-driven execution model**.
+
+![Autonomous Agent Architecture](/images/3-BlogsPosted/3.1-Blog1/autonomous-agent-architecture.png)
 
 ---
 
-## 2. VPC Link & Packet Flow (Under the Hood)
-**Amazon API Gateway VPC Link** enables direct private integrations with backend workloads residing entirely in isolated Private Subnets (zero Public IPs, no Internet Gateway):
+## 2. What Are Kiro Crew Bots?
 
-```
-User / Browser ──(HTTPS :443)──► API Gateway ──(Private Integration)──► VPC Link (ENI) ──(HTTP :80)──► Internal ALB ──(HTTP :8080)──► Private EC2/ECS
-```
+A **Kiro Crew Bot** is a **Persistent AI Agent** designed to preserve goals and working context over extended periods.
 
-An end-to-end request traverses 4 stages:
-1. **Edge Layer:** The client sends `HTTPS (:443)` requests to Amazon API Gateway (`api.example.com`), which handles TLS termination, JWT validation (Cognito), and rate throttling.
-2. **Private Bridge:** API Gateway routes the request via a **Private Integration** over a **VPC Link**. Under the hood, AWS provisions Elastic Network Interfaces (ENIs) with private VPC IP addresses (e.g., `10.0.1.x`, `10.0.2.x`) directly inside your Private Subnets.
-3. **Internal Routing:** From the VPC Link ENI, traffic travels entirely over the private VPC network (`HTTP :80` or internal HTTPS) to the **Internal ALB** (`Scheme: internal`).
-4. **Application Tier:** The Internal ALB performs health checks and load-balances traffic across `EC2 / ECS Backend 1 (10.0.1.10:8080)` in AZ-a and `Backend 2 (10.0.2.20:8080)` in AZ-b.
+Rather than starting and discarding isolated chat threads, each Bot maintains its own dedicated workspace composed of **7 core components**:
 
----
+* **Identity:** The Bot's persona, name, and configuration.
+* **Memory:** Persistent storage for facts and lessons learned during execution.
+* **Workspace:** Dedicated space holding documents and working data.
+* **Goals:** Long-term objectives assigned to the Bot.
+* **Milestones:** Checkpoints used to break down and monitor progress.
+* **Workers:** Sub-agents that carry out delegated tasks.
+* **Schedules:** Recurring timetables for automated execution.
 
-## 3. HTTP API (v2) vs REST API (v1) with VPC Link
-Choosing the right API Gateway type involves an important architectural trade-off:
-* **REST API (v1):** Mandates a **Network Load Balancer (NLB)** as the VPC Link target. If your backend requires Layer 7 ALB routing, you must chain `API Gateway -> VPC Link -> NLB -> ALB -> EC2`, incurring fixed NLB costs (~$16–$20/month) and an extra network hop.
-* **HTTP API (v2):** Connects **directly to an Internal ALB** (or AWS Cloud Map) through VPC Link ENIs without an intermediate NLB—eliminating NLB costs, lowering latency, and cutting API Gateway costs by up to ~70%.
-* **Trade-off to Note:** HTTP APIs omit certain REST API enterprise features such as complex request schema validation, API Gateway response caching, and Private API resource policies. When you only need JWT/Cognito auth, throttling, and private ALB integration, HTTP API (v2) is the optimal choice.
+Together, these components enable a Bot to sustain continuous workflows instead of handling isolated requests.
+
+![Kiro Crew Bots UI](/images/3-BlogsPosted/3.1-Blog1/kiro-crew-bots-ui.png)
 
 ---
 
-## 4. Defense-in-Depth & 3 Common Production Pitfalls
-Enforce least privilege using **Security Group Chaining**:
-* **VPC Link ENI Security Group:** Permits outbound traffic solely to port `80`/`443` of the Internal ALB Security Group.
-* **Internal ALB Security Group:** Denies `0.0.0.0/0` and avoids opening the whole VPC CIDR `10.0.0.0/16`—restricts inbound exclusively to the VPC Link ENI Security Group.
-* **EC2/ECS Backend Security Group:** Restricts inbound application port (`HTTP :8080`) exclusively to the Internal ALB Security Group.
+## 3. Notable Mechanisms of Kiro Crew Bots
 
-**Three common pitfalls causing `503 Service Unavailable` or `504 Gateway Timeout`:**
-1. **Misconfigured Health Checks:** The Internal ALB probes `/health` on port `8080`. If the path returns `404`/`302` instead of `200`, or the backend SG omits ALB health-check access, all targets go `Unhealthy` and API Gateway returns `503`.
-2. **Single-AZ VPC Link:** Placing the VPC Link in only one subnet creates a single point of failure and risks ENI IP exhaustion. Always attach at least 2 Private Subnets across 2 AZs.
-3. **30s Timeout & 10 MB Payload Limits:** API Gateway enforces a hard 30-second integration timeout and 10 MB payload cap. Long-running tasks (>30s) should be offloaded to asynchronous pipelines (SQS/Lambda).
+### 3.1. Persistent Memory — Long-Term Context
+A common limitation of standard AI assistants is having to re-supply context whenever a new session starts. **Kiro Crew** solves this with **Persistent Memory**, enabling each Bot to retain:
+* Project background and architecture details.
+* Team rules and working instructions.
+* Technical decisions already agreed upon.
+* Useful lessons learned from previous runs.
+
+This preserves continuity across the entire lifecycle of ongoing work.
+
+### 3.2. Goals & Milestones — Objective Management
+Instead of micromanaging individual commands, users can delegate a long-term goal directly to a Bot.
+
+> **Example:** *"Every week, inspect the repository, identify potential bugs, analyze root causes, and propose fixes."*
+
+From that goal, the Bot creates a plan, splits the work into **milestones**, and tracks completion across stages.
+
+### 3.3. Heartbeat — Proactive Execution
+The **Heartbeat** mechanism wakes a Bot periodically to inspect task status and decide what needs attention next:
+* Check pending or blocked tasks.
+* Monitor progress toward active goals.
+* Determine the next action to take.
+* Report updated execution status.
+
+Unlike passive assistants waiting for a prompt, the Bot can **wake up proactively** according to its configured cadence.
+
+### 3.4. Worker Agents — Specialized Delegation
+Kiro Crew lets a primary Bot delegate specialized subtasks to **Worker Agents** in parallel. For example, a project-management Bot can assign:
+* **Worker 1:** Backend analysis.
+* **Worker 2:** Frontend inspection.
+* **Worker 3:** Database analysis.
+* **Worker 4:** Security checks.
+
+The primary Bot coordinates execution and consolidates outputs from all Workers.
 
 ---
 
-## 5. Reference Configuration (AWS CLI) & Review Checklist
+## 4. Practical Example: Building an AI DevOps Assistant
 
-```bash
-# 1. Provision a VPC Link across Private Subnets (Multi-AZ)
-aws apigatewayv2 create-vpc-link \
-  --name private-backend-vpclink \
-  --subnet-ids subnet-0aaa1111 subnet-0bbb2222 \
-  --security-group-ids sg-vpclink123
+Imagine running an application on **AWS** and wanting an AI Agent to assist with operations monitoring. You can assign a Bot the following goal:
 
-# 2. Create a Private Integration targeting the Internal ALB Listener ARN
-aws apigatewayv2 create-integration \
-  --api-id <API_ID> \
-  --integration-type HTTP_PROXY \
-  --integration-method ANY \
-  --connection-type VPC_LINK \
-  --connection-id <VPC_LINK_ID> \
-  --integration-uri arn:aws:elasticloadbalancing:ap-southeast-1:123456789012:listener/app/internal-alb/abc/def
-```
+> *"Monitor AWS operational health, analyze emerging errors, and send a daily status report."*
 
-**4 Architecture Review Questions:**
-1. Is the backend ALB configured as `internal` rather than `internet-facing`?
-2. Are VPC Link ENIs distributed across at least 2 Availability Zones with sufficient available private IPs?
-3. Does the Internal ALB Security Group restrict inbound solely to the VPC Link Security Group rather than the entire VPC CIDR `10.0.0.0/16`?
-4. Have you selected HTTP API (v2) to connect directly to the Internal ALB without an NLB, and validated the 30s timeout limit?
+Its delegated responsibilities can include:
+* Monitoring **EC2** instance health.
+* Analyzing **CloudWatch Logs**.
+* Checking **CI/CD Pipeline** failures.
+* Summarizing issues requiring attention.
+* Sending periodic reports via **Telegram** or **Slack**.
+
+Integrated with the right tools and services, the Bot functions as a practical operations assistant.
+
+{{% notice warning %}}
+**Security Note:** This is a conceptual architecture pattern. All AWS interactions must go through properly scoped integration tools and least-privilege **IAM permissions**. Never grant unrestricted execution permissions to an AI agent by default.
+{{% /notice %}}
+
+---
+
+## 5. Can Autonomous AI Agents Operate Fully Independently?
+
+Even when capable of automating recurring workflows, Autonomous AI Agents still introduce 5 critical challenges that must be managed:
+* **Security:** Strictly controlling access to systems and sensitive data.
+* **Reliability:** Agents may make flawed decisions or trigger unintended actions.
+* **Cost:** Recurring runs (Heartbeat/Schedules) and parallel Workers can drive up AI inference costs.
+* **Observability:** Complete logging and traceability of agent actions, outputs, and errors are essential.
+* **Human-in-the-loop:** High-impact or risky actions still require human review and approval.
+
+The goal is therefore not granting AI unrestricted autonomy, but building **automated workflows that remain firmly under human control**.
 
 ---
 
 ## 6. References
-* [Amazon API Gateway - Working with VPC links for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vpc-links.html)
-* [Amazon API Gateway - Private integrations for HTTP APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html)
-* [Elastic Load Balancing - Internal Application Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-application-load-balancer.html)
-* [Amazon API Gateway - Choosing between HTTP APIs and REST APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html)
-* [AWS Architecture Center - Building Private Microservices with API Gateway](https://aws.amazon.com/architecture/)
+
+* [Original Post on AWS Study Group Vietnam (Facebook Group, Dec 9, 2026)](https://www.facebook.com/groups/awsstudygroupfcj/posts/2365131297585162)
+* [Kiro Crew – Official Product Page](https://kiro.dev/crew/)
+* [GitHub – kirodotdev/KiroCrew](https://github.com/kirodotdev/KiroCrew)
+* [Kiro Crew Documentation](https://kiro.dev/docs/crew/)
+* [Introducing bots in Kiro Crew (Kiro Blog)](https://kiro.dev/blog/crew-bots/)
