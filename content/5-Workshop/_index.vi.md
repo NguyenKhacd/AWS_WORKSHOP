@@ -6,13 +6,13 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Xây dựng AgriPulse – hệ thống bản tin nông nghiệp serverless trên AWS
+# AgriPulse - Hệ thống theo dõi giá cà phê, phân tích thời tiết và hỗ trợ canh tác Robusta trên nền tảng AWS
 
 #### Tổng quan
 
 Người trồng cà phê Robusta tại Tây Nguyên thường phải tra cứu giá thu mua theo tỉnh từ các trang tin thị trường và theo dõi thời tiết từ nhiều nguồn riêng lẻ, trong khi thiếu các chỉ báo tổng hợp như độ ẩm cân bằng nước (ET₀ − lượng mưa), khung giờ khô ráo để phơi/phun thuốc hay mức độ tin cậy của dự báo thời tiết trước khi làm theo khuyến nghị canh tác.
 
-**AgriPulse** là hệ thống bản tin nông nghiệp **serverless** triển khai trên AWS tại Region **Asia Pacific (Singapore – `ap-southeast-1`)**, phục vụ 5 điểm thời tiết trọng điểm vùng Tây Nguyên (**Buôn Ma Thuột**, **Buôn Hồ**, **Gia Nghĩa**, **Di Linh**, **Pleiku**) thuộc 4 tỉnh (**Đắk Lắk**, **Đắk Nông**, **Lâm Đồng**, **Gia Lai**). Trong bài workshop này, bạn sẽ từng bước xây dựng, tích hợp và vận hành trọn vẹn 4 phân hệ của hệ thống do 4 thành viên trong nhóm phát triển:
+**AgriPulse** là hệ thống theo dõi giá cà phê, phân tích thời tiết và hỗ trợ canh tác Robusta **serverless** triển khai trên AWS tại Region **Asia Pacific (Singapore – `ap-southeast-1`)**, phục vụ 5 điểm thời tiết trọng điểm vùng Tây Nguyên (**Buôn Ma Thuột**, **Buôn Hồ**, **Gia Nghĩa**, **Di Linh**, **Pleiku**) thuộc 4 tỉnh (**Đắk Lắk**, **Đắk Nông**, **Lâm Đồng**, **Gia Lai**). Trong bài workshop này, bạn sẽ từng bước xây dựng, tích hợp và vận hành trọn vẹn 4 phân hệ của hệ thống do 4 thành viên trong nhóm phát triển:
 
 + **Thu thập & Lưu trữ dữ liệu (TV1 – DataCollector):** Dùng **Amazon EventBridge Scheduler** kích hoạt **AWS Lambda** thu thập dữ liệu thời tiết (Open-Meteo Current, Forecast, Historical ERA5, Verification) và giá cà phê Robusta nội địa (Chocaphe.vn hoặc CSV dự phòng), chuẩn hóa và lưu vào **Amazon DynamoDB** (`SourceData`) có bật **DynamoDB Streams**.
 + **Phân tích & Sinh bản tin (TV2 – AnalysisEngine):** Xử lý sự kiện từ DynamoDB Streams và lịch chạy định kỳ bằng **AWS Lambda**, tính chỉ số giá (SMA 7/30), khung thời tiết khô ráo, cân bằng nước 7/14 ngày, kiểm định sai số dự báo (24/48/72 giờ), lọc khuyến nghị theo cổng tin cậy (`Reliability Gate`) và ghi vào bảng `RegionalInsights` kèm **Transactional Outbox** đẩy sự kiện sang **Amazon SQS**.
