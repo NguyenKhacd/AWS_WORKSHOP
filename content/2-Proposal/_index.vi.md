@@ -78,7 +78,7 @@ Luồng dữ liệu đến Dashboard: nguồn giá và thời tiết -> Lambda t
 
 Luồng sự kiện đến email: phân hệ phân tích xác định sự kiện cần thông báo, ghi kết quả và trạng thái xử lý theo mẫu Outbox -> SQS Notification Queue -> Lambda thông báo kiểm tra điều kiện người nhận, trạng thái phiên bản và chống trùng -> Amazon SES. DLQ, cơ chế retry và phục hồi xử lý giúp tăng độ tin cậy và hạn chế gửi trùng.
 
-![Kiến trúc tổng thể AgriPulse trên AWS](/images/2-Proposal/AgriPulse.jpg "Kiến trúc tổng thể AgriPulse trên AWS")
+![Kiến trúc tổng thể AgriPulse trên AWS](/images/2-Proposal/AgriPulse.png "Kiến trúc tổng thể AgriPulse trên AWS")
 
 #### 2.2. Lựa chọn dịch vụ AWS
 

@@ -78,7 +78,7 @@ Source data to dashboard: price and weather sources -> scheduled collector Lambd
 
 Eligible event to email: Analytics identifies an eligible notification event and records the result and processing state under the outbox design -> SQS Notification Queue -> Notification Lambda checks recipient eligibility, state, version, and duplicates -> Amazon SES. Retry, DLQ, and recovery mechanisms improve reliability and limit duplicate sends.
 
-![AgriPulse Overall Architecture on AWS](/images/2-Proposal/AgriPulse.jpg "AgriPulse Overall Architecture on AWS")
+![AgriPulse Overall Architecture on AWS](/images/2-Proposal/AgriPulse.png "AgriPulse Overall Architecture on AWS")
 
 #### 2.2. AWS Service Selection
 
