@@ -148,26 +148,27 @@ These choices address Operational Excellence, Security, Reliability, Performance
 
 ### 4. AWS Cost Breakdown
 
-The monthly INT workload is a 30-day Singapore scenario with assumed traffic of 50,000 HTTP requests and 1,000 emails per month.
+The cost estimate was modeled using **AWS Pricing Calculator (Workload Estimate: `AgriPulse-CostEstimation`)** inside AWS Billing and Cost Management for a 30-day workload in **Asia Pacific (Singapore — `ap-southeast-1`)** across all 10 AWS services:
 
-| Item | Assumed Monthly Usage | Reference Estimate in USD |
-| --- | --- | --- |
-| EventBridge Scheduler | 4,770 invocations | 0 if free allowance remains |
-| Lambda Data Collection | 1,860 requests, 4,650 GB-s | 0.0779 |
-| Lambda Analytics | 12,390 requests, 18,585 GB-s | 0.3122 |
-| Lambda Web & API | 50,000 requests, 1,875 GB-s | 0.0413 |
-| Lambda Notification | 1,500 requests, 375 GB-s | 0.0066 |
-| HTTP API | 50,000 requests | 0.0625 |
-| SES Essentials | 1,000 emails | 0.1600 |
-| DynamoDB and Streams | Read/write units, storage, and billable stream reads | To be measured |
-| SQS and DLQ | Requests, polling, and retries | To be measured |
-| S3 and CloudFront | Storage, requests, and transfer | To be measured |
-| CloudWatch and SNS | Log ingestion, retention, alarms, metrics, and notifications | To be measured |
-| DEV and other items | Separate DEV usage and account charges | To be measured |
+| AWS Service | Assumed Monthly Usage | Estimated Cost (USD/month) |
+| --- | --- | ---: |
+| Amazon CloudWatch | 15 Alarms (`$1.50`), 20 Metrics (`$6.00`), 1 GB PutLogEvents (`$0.70`), 0.5 GB-Mo (`$0.02`) | 8.22 |
+| Amazon SES | 1,000 email sends | 0.10 |
+| Amazon CloudFront | 100,000 HTTPS requests (`$0.12`), 5 GB Data Transfer Out (`$0.60`) | 0.72 |
+| AWS Lambda | 65,750 requests (`$0.01`), 25,478.125 GB-s (`$0.42`) | 0.44 |
+| Amazon DynamoDB (On-Demand) | 1,200,000 Read Request Units (`$0.17`), 200,000 Write Request Units (`$0.14`), 1 GB-Mo | 0.31 |
+| Amazon SQS | 300,000 Tier-1 requests | 0.12 |
+| Amazon API Gateway (HTTP API) | 50,000 HTTP API requests | 0.06 |
+| Amazon S3 | 1 GB-Mo (`$0.03`), 1,000 Tier-1 (`$0.01`), 10,000 Tier-2 | 0.03 |
+| Amazon SNS | 100 SMTP notifications, 100 requests | 0.00 |
+| Amazon EventBridge Scheduler | 4,770 scheduled invocations | 0.00 |
+| **Total (20 usage lines)** | **Console Workload Estimate** | **10.00 USD/month** |
 
-Schedule baseline: current weather 1,440, forecast 240, price 120, history and verification 60, analytics tick 2,880, and daily digest 30, along with stream-triggered analytics invocations.
+Schedule & invocation baseline: current weather 1,440, forecast 240, coffee price 120, history and verification 60, analytics tick 2,880, daily digest 30, plus DynamoDB Stream invocations and 50,000 Web/API requests.
 
-Total Lambda workload is 65,750 requests and 25,485 GB-s. Using Singapore reference rates for x86 Lambda, HTTP API, and Amazon SES Essentials, the partial estimate is roughly 0.66 USD per month before Lambda and API free allowances, excluding unmeasured items, data transfer, surcharges, and tax.
+The total **AWS Pricing Calculator** estimate is **10.00 USD/month** (**120.00 USD/12 months**) before AWS Free Tier / Credits — matching the project's **10 USD/month** budget target. Most of the estimate comes from **CloudWatch (`$8.22`)** under headroom assumptions (`20` custom metrics, `15` alarms), so actual pilot spend remains significantly lower (with the account's `My-200$-budget` currently forecasting `$0.23/month` and `$198.49` credits remaining).
+
+![AgriPulse Cost Estimate in AWS Pricing Calculator](/images/2-Proposal/aws-pricing-calculator.png "AgriPulse Cost Estimate in AWS Pricing Calculator")
 
 ### 5. Project Team
 
